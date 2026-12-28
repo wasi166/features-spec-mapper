@@ -1,0 +1,21 @@
+{
+  "name": "feature-spec-mapper",
+  "displayName": "Feature Spec Mapper",
+  "version": "1.0.0",
+  "description": "Turns requirement documents into a spec map: small self-contained feature documents plus a routing index, so each ticket reads one document instead of the whole requirements.",
+  "author": {
+    "name": "Wasi Tariq",
+    "url": "https://github.com/wasi166"
+  },
+  "homepage": "https://github.com/wasi166/features-spec-mapper",
+  "repository": "https://github.com/wasi166/features-spec-mapper",
+  "keywords": [
+    "requirements",
+    "specs",
+    "tickets",
+    "context",
+    "tokens",
+    "skill"
+  ],
+  "license": "MIT"
+}

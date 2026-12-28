@@ -1,0 +1,15 @@
+{
+  "name": "wasi166-skills",
+  "description": "Agent skills by Wasi Tariq",
+  "owner": {
+    "name": "Wasi Tariq",
+    "url": "https://github.com/wasi166"
+  },
+  "plugins": [
+    {
+      "name": "feature-spec-mapper",
+      "source": "./",
+      "description": "Turns requirement documents into a spec map: small feature documents plus a routing index, so each ticket reads one document instead of the whole requirements."
+    }
+  ]
+}

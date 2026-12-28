@@ -1,0 +1,17 @@
+## sheet Rules (visible)
+row 1: ID | Area | Rule | Status
+row 2: R-01 | Addresses | Maximum saved addresses per customer: 10 | Approved
+row 3: R-02 | Addresses | Address label must be one of Home, Work, Other | Approved
+row 4: R-03 | Booking | Note to courier max 140 characters | Approved
+row 5: R-04 | Booking | Service hours 08:00-20:00 daily including public holidays | Approved
+row 6: R-05 | Pricing | Peak surcharge 20% between 17:00 and 20:00 | Approved
+row 7: R-06 | Pricing | Fragile handling add-on +75 PKR | Dropped
+row 8: R-07 | Matching | Search radius 5 km, expand to 8 km after 5 minutes | Approved
+row 9: R-08 | Cancel | Cancellation fee 150 PKR after courier assigned | Approved
+row 10: R-09 | Promo | Percentage promo capped at promo.max_amount | Approved
+row 11: R-10 | Notifications | SMS fallback when push permission denied | Approved
+row 12: R-11 | Booking | Customer can rebook an Unassigned booking with one tap; a new quote is required | Approved
+## sheet Admin (visible)
+row 1: ID | Rule | Status
+row 2: A-01 | Support agents can cancel a booking at any status before Delivered with no fee | Approved
+row 3: A-02 | Every admin cancellation records agent id, reason and time in the audit log | Approved

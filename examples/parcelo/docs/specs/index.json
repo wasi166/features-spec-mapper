@@ -1,0 +1,754 @@
+{
+  "spec_version": 1,
+  "project": {
+    "name": "Parcelo",
+    "types": [
+      "backend",
+      "mobile",
+      "admin"
+    ],
+    "summary": "Same-day courier booking: customers book a pickup in the mobile app, platform services price, match, charge and track it.",
+    "areas": {
+      "account": {
+        "title": "Account",
+        "summary": "Sign up, sign in and saved addresses"
+      },
+      "booking": {
+        "title": "Booking",
+        "summary": "Quoting, creating, matching and cancelling a pickup"
+      },
+      "payments": {
+        "title": "Payments",
+        "summary": "Card authorisation, capture, release and PayGate events"
+      },
+      "tracking": {
+        "title": "Tracking",
+        "summary": "Live courier position and status notifications"
+      },
+      "admin": {
+        "title": "Admin",
+        "summary": "Support agent actions on bookings"
+      }
+    }
+  },
+  "features": [
+    {
+      "id": "account-manage-addresses",
+      "title": "Manage saved addresses",
+      "area": "account",
+      "kind": "flow",
+      "status": "active",
+      "platforms": [
+        "mobile",
+        "backend"
+      ],
+      "summary": "Customer saves, labels, edits and deletes up to 10 addresses and may mark one as default.",
+      "keywords": [
+        "saved addresses",
+        "address book",
+        "default address",
+        "map pin",
+        "directions",
+        "Home Work Other",
+        "address label"
+      ],
+      "actors": [
+        "customer"
+      ],
+      "entities": [
+        "Address"
+      ],
+      "depends_on": [],
+      "related": [
+        "booking-create"
+      ],
+      "superseded_by": null,
+      "sources": [
+        "S1 §3.3",
+        "S3 sheet Rules R-01",
+        "S3 sheet Rules R-02"
+      ],
+      "path": "features/account/account-manage-addresses.md",
+      "open_questions": 4,
+      "business_rules": 5,
+      "lines": 50,
+      "approx_tokens": 503,
+      "updated": "2026-12-28"
+    },
+    {
+      "id": "account-sign-in-otp",
+      "title": "Sign in with a one-time code",
+      "area": "account",
+      "kind": "flow",
+      "status": "active",
+      "platforms": [
+        "backend",
+        "mobile"
+      ],
+      "summary": "Returning customer signs in with their phone number and an SMS one-time code; repeated wrong codes lock the number.",
+      "keywords": [
+        "sign in",
+        "login",
+        "log in",
+        "OTP",
+        "lockout",
+        "locked out",
+        "wrong code",
+        "failed attempts",
+        "ACCOUNT_LOCKED",
+        "OTP_INVALID",
+        "too many attempts"
+      ],
+      "actors": [
+        "customer"
+      ],
+      "entities": [
+        "Account",
+        "Session"
+      ],
+      "depends_on": [],
+      "related": [
+        "account-sign-up-phone"
+      ],
+      "superseded_by": null,
+      "sources": [
+        "S1 §3.2",
+        "S2 Auth",
+        "S4 D-1"
+      ],
+      "path": "features/account/account-sign-in-otp.md",
+      "open_questions": 2,
+      "business_rules": 5,
+      "lines": 54,
+      "approx_tokens": 549,
+      "updated": "2026-12-29"
+    },
+    {
+      "id": "account-sign-up-phone",
+      "title": "Sign up with a phone number",
+      "area": "account",
+      "kind": "flow",
+      "status": "active",
+      "platforms": [
+        "backend",
+        "mobile"
+      ],
+      "summary": "New customer verifies a mobile number with an SMS one-time code, then enters a name and accepts the terms.",
+      "keywords": [
+        "sign up",
+        "register",
+        "registration",
+        "OTP",
+        "one-time code",
+        "SMS code",
+        "OTP_RATE_LIMITED",
+        "is_new_user",
+        "resend code"
+      ],
+      "actors": [
+        "customer"
+      ],
+      "entities": [
+        "Account"
+      ],
+      "depends_on": [],
+      "related": [
+        "account-sign-in-otp"
+      ],
+      "superseded_by": null,
+      "sources": [
+        "S1 §3.1",
+        "S2 Auth"
+      ],
+      "path": "features/account/account-sign-up-phone.md",
+      "open_questions": 3,
+      "business_rules": 6,
+      "lines": 56,
+      "approx_tokens": 574,
+      "updated": "2026-12-28"
+    },
+    {
+      "id": "admin-cancel-booking",
+      "title": "Cancel a booking as a support agent",
+      "area": "admin",
+      "kind": "flow",
+      "status": "active",
+      "platforms": [
+        "admin",
+        "backend"
+      ],
+      "summary": "Support agent cancels a booking at any status before Delivered with no fee, and the action is written to the audit log.",
+      "keywords": [
+        "support agent",
+        "admin cancel",
+        "agent cancellation",
+        "audit log",
+        "cancellation reason",
+        "back office"
+      ],
+      "actors": [
+        "support agent"
+      ],
+      "entities": [
+        "Booking",
+        "AuditLog"
+      ],
+      "depends_on": [],
+      "related": [
+        "booking-cancel",
+        "payments-release-or-capture-fee"
+      ],
+      "superseded_by": null,
+      "sources": [
+        "S3 sheet Admin A-01",
+        "S3 sheet Admin A-02"
+      ],
+      "path": "features/admin/admin-cancel-booking.md",
+      "open_questions": 4,
+      "business_rules": 2,
+      "lines": 39,
+      "approx_tokens": 414,
+      "updated": "2026-12-28"
+    },
+    {
+      "id": "booking-apply-promo",
+      "title": "Apply a promo code to a booking",
+      "area": "booking",
+      "kind": "rule-set",
+      "status": "active",
+      "platforms": [
+        "backend",
+        "mobile"
+      ],
+      "summary": "Customer enters one promo code and the quoted price is reduced by a fixed amount or a capped percentage.",
+      "keywords": [
+        "promo code",
+        "promo",
+        "coupon",
+        "voucher",
+        "discount",
+        "PROMO_EXPIRED",
+        "PROMO_UNKNOWN",
+        "PROMO_ALREADY_USED",
+        "max_amount"
+      ],
+      "actors": [
+        "customer"
+      ],
+      "entities": [
+        "Promo",
+        "Quote"
+      ],
+      "depends_on": [
+        "booking-price-quote"
+      ],
+      "related": [],
+      "superseded_by": null,
+      "sources": [
+        "S1 §4.3",
+        "S2 Promo",
+        "S3 sheet Rules R-09"
+      ],
+      "path": "features/booking/booking-apply-promo.md",
+      "open_questions": 3,
+      "business_rules": 5,
+      "lines": 47,
+      "approx_tokens": 514,
+      "updated": "2026-12-28"
+    },
+    {
+      "id": "booking-cancel",
+      "title": "Cancel a booking as a customer",
+      "area": "booking",
+      "kind": "flow",
+      "status": "active",
+      "platforms": [
+        "backend",
+        "mobile"
+      ],
+      "summary": "Customer cancels a booking, free before a courier is assigned and for a fee after assignment until pickup.",
+      "keywords": [
+        "cancel booking",
+        "cancellation",
+        "cancellation fee",
+        "CANNOT_CANCEL",
+        "Cancelled"
+      ],
+      "actors": [
+        "customer"
+      ],
+      "entities": [
+        "Booking"
+      ],
+      "depends_on": [
+        "payments-release-or-capture-fee"
+      ],
+      "related": [
+        "admin-cancel-booking"
+      ],
+      "superseded_by": null,
+      "sources": [
+        "S1 §4.5",
+        "S2 Bookings",
+        "S3 sheet Rules R-08"
+      ],
+      "path": "features/booking/booking-cancel.md",
+      "open_questions": 3,
+      "business_rules": 3,
+      "lines": 60,
+      "approx_tokens": 532,
+      "updated": "2026-12-29"
+    },
+    {
+      "id": "booking-create",
+      "title": "Create a booking",
+      "area": "booking",
+      "kind": "flow",
+      "status": "active",
+      "platforms": [
+        "backend",
+        "mobile"
+      ],
+      "summary": "Customer picks addresses and parcel size, sees the price and confirms; the booking starts in Searching.",
+      "keywords": [
+        "create booking",
+        "book a courier",
+        "new booking",
+        "parcel size",
+        "service area",
+        "service hours",
+        "OUT_OF_SERVICE_AREA",
+        "CLOSED",
+        "QUOTE_EXPIRED",
+        "Idempotency-Key",
+        "note to courier"
+      ],
+      "actors": [
+        "customer"
+      ],
+      "entities": [
+        "Booking",
+        "Quote",
+        "Address"
+      ],
+      "depends_on": [
+        "booking-price-quote",
+        "payments-pay-by-card",
+        "booking-match-courier"
+      ],
+      "related": [
+        "account-manage-addresses"
+      ],
+      "superseded_by": null,
+      "sources": [
+        "S1 §4.1",
+        "S1 §1.1",
+        "S2 Bookings",
+        "S3 sheet Rules R-03",
+        "S3 sheet Rules R-04"
+      ],
+      "path": "features/booking/booking-create.md",
+      "open_questions": 3,
+      "business_rules": 7,
+      "lines": 64,
+      "approx_tokens": 786,
+      "updated": "2026-12-28"
+    },
+    {
+      "id": "booking-match-courier",
+      "title": "Match a courier to a booking",
+      "area": "booking",
+      "kind": "job",
+      "status": "active",
+      "platforms": [
+        "backend"
+      ],
+      "summary": "Offers a Searching booking to the nearest available couriers in turn until one accepts or 10 minutes pass.",
+      "keywords": [
+        "courier matching",
+        "dispatch",
+        "assign courier",
+        "nearest courier",
+        "search radius",
+        "Unassigned",
+        "no courier available",
+        "offer timeout"
+      ],
+      "actors": [
+        "system",
+        "courier"
+      ],
+      "entities": [
+        "Booking",
+        "Courier"
+      ],
+      "depends_on": [
+        "booking-create"
+      ],
+      "related": [
+        "payments-release-or-capture-fee",
+        "tracking-status-notifications"
+      ],
+      "superseded_by": null,
+      "sources": [
+        "S1 §4.4",
+        "S3 sheet Rules R-07"
+      ],
+      "path": "features/booking/booking-match-courier.md",
+      "open_questions": 3,
+      "business_rules": 5,
+      "lines": 45,
+      "approx_tokens": 522,
+      "updated": "2026-12-28"
+    },
+    {
+      "id": "booking-price-quote",
+      "title": "Quote the price of a booking",
+      "area": "booking",
+      "kind": "rule-set",
+      "status": "active",
+      "platforms": [
+        "backend",
+        "mobile"
+      ],
+      "summary": "Calculates the price from parcel size, driving distance and peak surcharge, and returns a quote valid for 3 minutes.",
+      "keywords": [
+        "price",
+        "pricing",
+        "quote",
+        "fare",
+        "base fare",
+        "per km",
+        "peak surcharge",
+        "minimum price",
+        "quote_id",
+        "distance"
+      ],
+      "actors": [
+        "customer"
+      ],
+      "entities": [
+        "Quote"
+      ],
+      "depends_on": [],
+      "related": [
+        "booking-apply-promo",
+        "booking-create"
+      ],
+      "superseded_by": null,
+      "sources": [
+        "S1 §4.2",
+        "S1 §7",
+        "S2 Bookings",
+        "S3 sheet Rules R-05",
+        "S3 sheet Rules R-06"
+      ],
+      "path": "features/booking/booking-price-quote.md",
+      "open_questions": 3,
+      "business_rules": 6,
+      "lines": 61,
+      "approx_tokens": 667,
+      "updated": "2026-12-28"
+    },
+    {
+      "id": "booking-rebook-unassigned",
+      "title": "Rebook an Unassigned booking",
+      "area": "booking",
+      "kind": "flow",
+      "status": "draft",
+      "platforms": [
+        "mobile",
+        "backend"
+      ],
+      "summary": "Customer rebooks a booking that found no courier with one tap, after getting a new quote.",
+      "keywords": [
+        "rebook",
+        "book again",
+        "retry booking",
+        "Unassigned",
+        "no courier available",
+        "one tap"
+      ],
+      "actors": [
+        "customer"
+      ],
+      "entities": [
+        "Booking",
+        "Quote"
+      ],
+      "depends_on": [
+        "booking-price-quote"
+      ],
+      "related": [
+        "booking-match-courier",
+        "booking-create"
+      ],
+      "superseded_by": null,
+      "sources": [
+        "S3 sheet Rules R-11"
+      ],
+      "path": "features/booking/booking-rebook-unassigned.md",
+      "open_questions": 3,
+      "business_rules": 2,
+      "lines": 39,
+      "approx_tokens": 357,
+      "updated": "2026-12-29"
+    },
+    {
+      "id": "payments-handle-paygate-events",
+      "title": "Handle PayGate webhook events",
+      "area": "payments",
+      "kind": "integration",
+      "status": "active",
+      "platforms": [
+        "backend"
+      ],
+      "summary": "Receives signed payment events from PayGate and processes each event id once.",
+      "keywords": [
+        "webhook",
+        "PayGate",
+        "X-PayGate-Signature",
+        "HMAC",
+        "payment.authorized",
+        "payment.captured",
+        "payment.released",
+        "payment.failed",
+        "duplicate events"
+      ],
+      "actors": [
+        "PayGate"
+      ],
+      "entities": [
+        "Payment"
+      ],
+      "depends_on": [],
+      "related": [
+        "payments-pay-by-card",
+        "payments-release-or-capture-fee"
+      ],
+      "superseded_by": null,
+      "sources": [
+        "S2 Webhooks from PayGate"
+      ],
+      "path": "features/payments/payments-handle-paygate-events.md",
+      "open_questions": 3,
+      "business_rules": 3,
+      "lines": 39,
+      "approx_tokens": 402,
+      "updated": "2026-12-28"
+    },
+    {
+      "id": "payments-pay-by-card",
+      "title": "Pay for a booking by saved card",
+      "area": "payments",
+      "kind": "flow",
+      "status": "active",
+      "platforms": [
+        "backend",
+        "mobile"
+      ],
+      "summary": "The saved card is authorised for the full price when the booking is confirmed and captured when the parcel is delivered.",
+      "keywords": [
+        "card payment",
+        "authorisation",
+        "capture",
+        "saved card",
+        "card token",
+        "PAYMENT_DECLINED",
+        "payment failed",
+        "PayGate",
+        "last four"
+      ],
+      "actors": [
+        "customer",
+        "PayGate"
+      ],
+      "entities": [
+        "Payment",
+        "Card",
+        "Booking"
+      ],
+      "depends_on": [],
+      "related": [
+        "payments-release-or-capture-fee",
+        "payments-handle-paygate-events"
+      ],
+      "superseded_by": null,
+      "sources": [
+        "S1 §5.1",
+        "S2 Bookings"
+      ],
+      "path": "features/payments/payments-pay-by-card.md",
+      "open_questions": 2,
+      "business_rules": 3,
+      "lines": 44,
+      "approx_tokens": 462,
+      "updated": "2026-12-28"
+    },
+    {
+      "id": "payments-release-or-capture-fee",
+      "title": "Release the authorisation or capture the cancellation fee",
+      "area": "payments",
+      "kind": "rule-set",
+      "status": "active",
+      "platforms": [
+        "backend"
+      ],
+      "summary": "When a booking is Unassigned or cancelled, the card authorisation is released in full or only the cancellation fee is captured.",
+      "keywords": [
+        "refund",
+        "release authorisation",
+        "cancellation fee capture",
+        "void",
+        "Unassigned",
+        "not charged",
+        "partial capture"
+      ],
+      "actors": [
+        "system",
+        "PayGate"
+      ],
+      "entities": [
+        "Payment",
+        "Booking"
+      ],
+      "depends_on": [
+        "payments-pay-by-card"
+      ],
+      "related": [
+        "booking-cancel",
+        "booking-match-courier",
+        "admin-cancel-booking"
+      ],
+      "superseded_by": null,
+      "sources": [
+        "S1 §5.2",
+        "S1 §4.4"
+      ],
+      "path": "features/payments/payments-release-or-capture-fee.md",
+      "open_questions": 2,
+      "business_rules": 2,
+      "lines": 40,
+      "approx_tokens": 426,
+      "updated": "2026-12-28"
+    },
+    {
+      "id": "tracking-live-map",
+      "title": "Track the courier on a live map",
+      "area": "tracking",
+      "kind": "screen",
+      "status": "active",
+      "platforms": [
+        "mobile",
+        "backend"
+      ],
+      "summary": "From Assigned until Delivered the customer sees the courier's position on a map, refreshed every 10 seconds.",
+      "keywords": [
+        "live tracking",
+        "tracking screen",
+        "courier location",
+        "map",
+        "position",
+        "server-sent events",
+        "SSE",
+        "location unavailable",
+        "last known position"
+      ],
+      "actors": [
+        "customer",
+        "courier"
+      ],
+      "entities": [
+        "Booking",
+        "CourierPosition"
+      ],
+      "depends_on": [],
+      "related": [
+        "tracking-status-notifications"
+      ],
+      "superseded_by": null,
+      "sources": [
+        "S1 §6.1",
+        "S2 Tracking"
+      ],
+      "path": "features/tracking/tracking-live-map.md",
+      "open_questions": 2,
+      "business_rules": 2,
+      "lines": 46,
+      "approx_tokens": 422,
+      "updated": "2026-12-28"
+    },
+    {
+      "id": "tracking-status-notifications",
+      "title": "Notify the customer of booking status changes",
+      "area": "tracking",
+      "kind": "integration",
+      "status": "active",
+      "platforms": [
+        "backend",
+        "mobile"
+      ],
+      "summary": "Sends a push notification when a booking is Assigned, Picked up or Delivered, with SMS as fallback when push is denied.",
+      "keywords": [
+        "push notification",
+        "notification text",
+        "SMS fallback",
+        "push permission denied",
+        "courier on the way",
+        "parcel collected",
+        "parcel delivered",
+        "deep link"
+      ],
+      "actors": [
+        "system",
+        "customer"
+      ],
+      "entities": [
+        "Booking",
+        "Notification"
+      ],
+      "depends_on": [],
+      "related": [
+        "tracking-live-map",
+        "booking-match-courier"
+      ],
+      "superseded_by": null,
+      "sources": [
+        "S1 §6.2",
+        "S3 sheet Rules R-10"
+      ],
+      "path": "features/tracking/tracking-status-notifications.md",
+      "open_questions": 2,
+      "business_rules": 3,
+      "lines": 43,
+      "approx_tokens": 419,
+      "updated": "2026-12-28"
+    }
+  ],
+  "shared": [
+    {
+      "id": "shared-api-conventions",
+      "title": "API conventions",
+      "summary": "Base path, auth scheme, error body and pagination common to all platform endpoints.",
+      "path": "_shared/api-conventions.md"
+    },
+    {
+      "id": "shared-cross-cutting-rules",
+      "title": "Cross-cutting rules",
+      "summary": "Rules several features rely on - session length, money rounding and the time zone for cut-offs.",
+      "path": "_shared/cross-cutting-rules.md"
+    },
+    {
+      "id": "shared-data-model",
+      "title": "Data model and booking lifecycle",
+      "summary": "Booking statuses and allowed transitions, with the API status names.",
+      "path": "_shared/data-model.md"
+    },
+    {
+      "id": "shared-non-functional",
+      "title": "Non-functional requirements",
+      "summary": "Global language, data retention and performance requirements.",
+      "path": "_shared/non-functional.md"
+    }
+  ]
+}

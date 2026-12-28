@@ -1,0 +1,121 @@
+                    Parcelo Product Requirements v2.1
+
+1 Introduction
+Parcelo lets customers book a courier to collect a parcel and deliver it the same day within
+one city. This document covers the customer mobile app and the platform services. The
+courier app is specified separately.
+
+1.1 Out of scope for release 1
+  •    Scheduled pickups for a future date (phase 2).
+  •    Multi-parcel bookings.
+  •    Cash on delivery.
+
+
+2 General rules
+2.1 Sessions
+An access session lasts 30 minutes without activity. After that the customer must sign in
+again. All authenticated features rely on this.
+
+2.2 Money
+All amounts are in PKR. Amounts are rounded half up to whole rupees after all fees and
+discounts are applied.
+
+2.3 Time
+All cut-off times are evaluated in Asia/Karachi time regardless of device time zone.
+
+
+3 Account
+3.1 Sign up with phone number
+The customer enters a mobile number. The system sends a 6-digit one-time code by SMS.
+The code is valid for 5 minutes. A customer may request a new code after 60 seconds, at
+most 5 codes per number per hour. After the code is verified the customer enters full name
+(2 to 60 characters) and accepts the terms. A phone number can belong to only one
+account; if it is already registered show “This number already has an account. Sign in
+instead.”
+3.2 Sign in
+The customer enters the phone number and receives a one-time code as in 3.1. After 5
+wrong codes in a row the number is locked for 15 minutes and the app shows “Too many
+attempts. Try again in 15 minutes.”
+
+3.3 Saved addresses
+A customer can save up to 10 addresses, each with a label (Home, Work, Other), a map pin
+and free-text directions (max 200 characters). One address can be marked default. Deleting
+the default address leaves no default.
+
+
+4 Booking
+4.1 Create a booking
+The customer chooses pickup and drop-off addresses, parcel size (Small up to 2 kg, Medium
+up to 10 kg, Large up to 25 kg) and an optional note to the courier. Pickup and drop-off
+must both be inside the service area and must not be the same address. Bookings are
+accepted between 08:00 and 20:00. Outside these hours the app shows “We’re closed. Book
+between 8 am and 8 pm.”
+The system shows the price (see 4.2) before the customer confirms. On confirmation the
+booking is created in status Searching and courier matching starts (see 4.4).
+
+4.2 Pricing
+Price = base fare + distance fare, by parcel size:
+
+ Size                       Base fare                Per km
+ Small                      150                      25
+ Medium                     250                      35
+ Large                      400                      50
+
+Distance is the driving distance between pickup and drop-off, rounded up to the next whole
+km. Between 17:00 and 20:00 a peak surcharge of 20% applies to the total. Minimum price
+is 200.
+
+4.3 Promo codes
+The customer may enter one promo code per booking. Codes are case-insensitive. A code
+gives either a fixed amount off or a percentage off capped at a maximum amount. A code
+cannot reduce the price below the minimum price in 4.2. Each customer may use a given
+code once. Errors: expired code “This code has expired.”; unknown code “We don’t
+recognise this code.”
+4.4 Courier matching
+The system offers the booking to the nearest available courier within 5 km of the pickup.
+The courier has 30 seconds to accept. If declined or timed out, it is offered to the next
+nearest. If no courier accepts within 10 minutes the booking moves to status Unassigned,
+the customer is notified “No courier is available right now” and is not charged.
+
+4.5 Cancel a booking
+The customer can cancel free of charge until a courier is assigned. After assignment and
+before pickup a cancellation fee of 100 applies. After pickup the booking cannot be
+cancelled by the customer.
+
+4.6 Booking statuses
+Searching -> Assigned -> Picked up -> Delivered. Searching -> Unassigned. Searching or
+Assigned -> Cancelled. A delivered booking is final.
+
+
+5 Payments
+5.1 Pay by card
+The customer pays by saved card. The card is authorised for the full price when the
+booking is confirmed and captured when the parcel is delivered. If authorisation fails the
+booking is not created and the app shows “Payment failed. Try another card.” Card data is
+held by the payment provider (PayGate); Parcelo stores only the token, brand and last four
+digits.
+
+5.2 Refunds
+When a booking becomes Unassigned or is cancelled free of charge, the authorisation is
+released in full. When a cancellation fee applies, only the fee is captured and the rest is
+released. Refunds should be processed quickly.
+
+
+6 Tracking and notifications
+6.1 Live tracking
+From Assigned until Delivered the customer sees the courier on a map. The position
+refreshes every 10 seconds. If no position has been received for 60 seconds the app shows
+“Courier location is temporarily unavailable” and keeps the last known position.
+
+6.2 Push notifications
+The customer receives a push notification when the booking is Assigned (“Your courier
+{name} is on the way”), Picked up (“Your parcel has been collected”) and Delivered (“Your
+parcel has been delivered”). Tapping a notification opens the booking’s tracking screen. If
+push permission is denied the same messages are sent by SMS.
+
+
+7 Non-functional
+  •    Price calculation responds within 800 ms at the 95th percentile.
+  •    The app supports English and Urdu.
+  •    Personal data is retained for 24 months after the last booking.
+

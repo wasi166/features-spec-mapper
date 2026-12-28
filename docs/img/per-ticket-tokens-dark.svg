@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 214" width="800" height="214" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">Spec tokens loaded into context for one ticket</title>
+<desc id="d">Modelled example. Re-reading all requirements loads 150,000 tokens. With a spec map the agent loads about 3,170 tokens, 98 percent less.</desc>
+<rect width="800" height="214" rx="8" fill="#0d1117"/>
+<text x="24" y="34" font-size="17" font-weight="600" fill="#efefef">Spec tokens loaded into context for one ticket</text>
+<text x="24" y="56" font-size="12.5" fill="#9c9c9c">Same modelled example: 150,000-token requirements split into 120 feature documents.</text>
+<text x="24" y="92" font-size="13" fill="#efefef">Re-read all requirements</text>
+<path d="M24 101 h622.0 a4.0 4.0 0 0 1 4.0 4.0 v12.0 a4.0 4.0 0 0 1 -4.0 4.0 h-622.0 z" fill="#e76624"/>
+<text x="660.0" y="116" font-size="13" font-weight="600" fill="#efefef">150,000</text>
+<text x="24" y="150" font-size="13" fill="#efefef">Spec map: index + one feature document</text>
+<path d="M24 159 h9.2 a4.0 4.0 0 0 1 4.0 4.0 v12.0 a4.0 4.0 0 0 1 -4.0 4.0 h-9.2 z" fill="#338ced"/>
+<text x="47.2" y="174" font-size="13" font-weight="600" fill="#efefef">3,170</text>
+</svg>

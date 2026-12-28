@@ -1,0 +1,41 @@
+{
+  "spec_version": 1,
+  "sources": [
+    {
+      "id": "S1",
+      "kind": "file",
+      "name": "prd.pdf",
+      "path": "../../requirements/prd.pdf",
+      "sha256": "8f99940ea0786bbbbbe4be82b7f6453ef14adcc0439a28729d6749d0d627b451",
+      "bytes": 47129,
+      "recorded": "2026-12-28"
+    },
+    {
+      "id": "S2",
+      "kind": "file",
+      "name": "API notes.docx",
+      "path": "../../requirements/API notes.docx",
+      "sha256": "28386413453fa3ea030c2b5fea32fe02f3ce55e552eac1d93fc4f2ca45af9aa5",
+      "bytes": 10914,
+      "recorded": "2026-12-28"
+    },
+    {
+      "id": "S3",
+      "kind": "file",
+      "name": "business-rules.xlsx",
+      "path": "../../requirements/business-rules.xlsx",
+      "sha256": "d250942285b275a10a0e6943a983520a2bb659f8255116513bbd0efd3cb4bcbc",
+      "bytes": 6107,
+      "recorded": "2026-12-28"
+    },
+    {
+      "id": "S4",
+      "kind": "file",
+      "name": "decisions.md",
+      "path": "_meta/decisions.md",
+      "sha256": "ab7fa54fa801f3511de3d1d3de7d1977ee8eca90f372e9f557c98778b2ea75a8",
+      "bytes": 170,
+      "recorded": "2026-12-28"
+    }
+  ]
+}

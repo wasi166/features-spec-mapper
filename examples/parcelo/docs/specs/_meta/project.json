@@ -1,0 +1,12 @@
+{
+  "name": "Parcelo",
+  "types": ["backend", "mobile", "admin"],
+  "summary": "Same-day courier booking: customers book a pickup in the mobile app, platform services price, match, charge and track it.",
+  "areas": {
+    "account": {"title": "Account", "summary": "Sign up, sign in and saved addresses"},
+    "booking": {"title": "Booking", "summary": "Quoting, creating, matching and cancelling a pickup"},
+    "payments": {"title": "Payments", "summary": "Card authorisation, capture, release and PayGate events"},
+    "tracking": {"title": "Tracking", "summary": "Live courier position and status notifications"},
+    "admin": {"title": "Admin", "summary": "Support agent actions on bookings"}
+  }
+}

@@ -1,0 +1,44 @@
+# Parcelo Platform API notes (draft 0.4)
+
+## Conventions
+
+All endpoints are under /v1, JSON, bearer token. Errors use the body
+{“code”: “…”, “message”: “…”}. Lists are paginated with ?cursor= and
+return at most 50 items.
+
+## Auth
+
+POST /v1/auth/otp/request {phone} -\> 204. Rate limit: 5 per phone per
+hour, error OTP_RATE_LIMITED (429). POST /v1/auth/otp/verify {phone,
+code} -\> {access_token, is_new_user}. Errors: OTP_INVALID (401),
+OTP_EXPIRED (401), ACCOUNT_LOCKED (423). Lock after 3 failed attempts
+for 15 minutes.
+
+## Bookings
+
+POST /v1/bookings/quote {pickup, dropoff, size, promo_code?} -\> {price,
+distance_km, surcharge, discount, quote_id}. A quote is valid for 3
+minutes. POST /v1/bookings {quote_id, card_id, note?} -\> booking.
+Errors: QUOTE_EXPIRED (409), OUT_OF_SERVICE_AREA (422), CLOSED (422),
+PAYMENT_DECLINED (402). Header Idempotency-Key is required; repeating a
+key returns the original booking. POST /v1/bookings/{id}/cancel -\>
+booking. Errors: CANNOT_CANCEL (409) when status is PICKED_UP or later.
+GET /v1/bookings/{id} -\> booking with status one of SEARCHING,
+ASSIGNED, PICKED_UP, DELIVERED, UNASSIGNED, CANCELLED.
+
+## Promo
+
+Promo validation happens inside quote. Errors: PROMO_EXPIRED (422),
+PROMO_UNKNOWN (422), PROMO_ALREADY_USED (422).
+
+## Webhooks from PayGate
+
+POST /v1/webhooks/paygate receives payment.authorized, payment.captured,
+payment.released, payment.failed. Requests are verified with the
+X-PayGate-Signature header (HMAC-SHA256). Events may arrive more than
+once and must be processed once per event id.
+
+## Tracking
+
+GET /v1/bookings/{id}/track opens a server-sent events stream of {lat,
+lng, at}. Couriers post positions every 10 s.
